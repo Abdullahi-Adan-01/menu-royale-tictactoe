@@ -9,119 +9,57 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <style>
         :root {
-            --bg-table: #1a1a1a;
-            --bg-paper: #fdfbf7;
-            --ink-primary: #1e293b;
-            --ink-secondary: #475569;
-            --accent-gold: #d4af37;
-            --accent-gold-dim: #bfa040;
+            --bg-table: #1a1a1a; --bg-paper: #fdfbf7; --ink-primary: #1e293b;
+            --ink-secondary: #475569; --accent-gold: #d4af37; --accent-gold-dim: #bfa040;
         }
-
         body {
-            font-family: 'Cormorant Garamond', serif;
-            background-color: var(--bg-table);
-            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23222' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
-            color: var(--ink-primary);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            margin: 0;
-            overflow-x: hidden;
+            font-family: 'Cormorant Garamond', serif; background-color: var(--bg-table);
+            color: var(--ink-primary); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; margin: 0; overflow: hidden;
+            background-image: radial-gradient(#2a2a2a 1px, transparent 1px); background-size: 20px 20px;
         }
-
         h1, h2, h3, .display-font { font-family: 'Playfair Display', serif; }
         .script-font { font-family: 'Pinyon Script', cursive; }
 
-        /* --- BOOK LAYOUT SYSTEM --- */
         .book-container {
-            display: flex;
-            width: 100%;
-            max-width: 1200px;
-            background: var(--bg-paper);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-            border: 1px solid #d1d1d1;
-            flex-direction: row;
-            height: 85vh;
-            min-height: 650px; 
-            max-height: 900px;
+            display: flex; width: 100%; max-width: 1200px; background: var(--bg-paper);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7); border: 1px solid #d1d1d1;
+            flex-direction: row; height: 90vh; min-height: 650px; max-height: 900px;
         }
-
         @media (max-width: 1024px) {
-            body { align-items: flex-start; padding: 0.5rem; overflow-y: auto; }
-            .book-container {
-                flex-direction: column;
-                height: auto;
-                max-height: none;
-                min-height: 0;
-                margin-bottom: 2rem;
-            }
+            body { padding: 0.5rem; align-items: flex-start; overflow-y: auto; }
+            .book-container { flex-direction: column; height: auto; max-height: none; min-height: 0; margin-bottom: 3rem; }
         }
 
-        .menu-page {
-            flex: 1;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            border-right: 1px solid #e5e5e5;
-        }
+        .menu-page { flex: 1; position: relative; display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid #e5e5e5; }
         .menu-page:last-child { border-right: none; }
+        @media (max-width: 1024px) { .menu-page { overflow: visible; border-right: none; border-bottom: 1px solid #e5e5e5; } }
 
-        @media (max-width: 1024px) {
-            .menu-page { overflow: visible; border-right: none; border-bottom: 1px solid #e5e5e5; }
-        }
-
-        .menu-inner-border {
-            border: 1px solid var(--accent-gold);
-            margin: 1rem;
-            flex: 1;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            padding: 1.5rem;
-        }
+        .menu-inner-border { border: 1px solid var(--accent-gold); margin: 1rem; flex: 1; position: relative; display: flex; flex-direction: column; padding: 1.5rem; z-index: 10; }
         .menu-inner-border::before { content: ''; position: absolute; top: 3px; left: 3px; right: 3px; bottom: 3px; border: 1px solid var(--accent-gold-dim); opacity: 0.5; pointer-events: none; }
 
-        .paper-texture {
-            position: absolute; inset: 0; pointer-events: none; z-index: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
-        }
-
-        /* GAME GRID */
         .grid-cell {
             border: 1px solid #e5e7eb; transition: all 0.2s ease; background: transparent; position: relative;
             display: flex; align-items: center; justify-content: center; font-size: 3.5rem; font-family: 'Playfair Display', serif;
         }
-        .grid-cell:nth-child(3n) { border-right: none; } 
-        .grid-cell:nth-child(3n+1) { border-left: none; }
-        .grid-cell:nth-child(-n+3) { border-top: none; } 
-        .grid-cell:nth-last-child(-n+3) { border-bottom: none; }
+        .grid-cell:nth-child(3n) { border-right: none; } .grid-cell:nth-child(3n+1) { border-left: none; }
+        .grid-cell:nth-child(-n+3) { border-top: none; } .grid-cell:nth-last-child(-n+3) { border-bottom: none; }
         .grid-cell:hover { background: rgba(212, 175, 55, 0.08); cursor: pointer; }
 
-        .menu-heading {
-            text-transform: uppercase; letter-spacing: 0.15em; border-bottom: 1px solid var(--accent-gold);
-            display: inline-block; padding-bottom: 4px; margin-bottom: 12px; font-size: 0.8rem; font-weight: 700; color: var(--accent-gold-dim);
+        /* WINNING LINE */
+        .winning-cell { background-color: rgba(212, 175, 55, 0.15); color: var(--accent-gold) !important; }
+        .strike-line {
+            position: absolute; background-color: #d4af37; z-index: 50; border-radius: 2px; opacity: 0.9; pointer-events: none;
+            transform-origin: top left; box-shadow: 0 0 4px rgba(212, 175, 55, 0.5); transition: width 0.4s ease-out;
         }
 
-        .btn-classic {
-            background: transparent; border: 1px solid var(--ink-primary); color: var(--ink-primary);
-            font-family: 'Playfair Display', serif; text-transform: uppercase; letter-spacing: 0.1em;
-            font-size: 0.7rem; padding: 8px 12px; transition: all 0.2s; cursor: pointer; user-select: none;
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
-        }
+        .menu-heading { text-transform: uppercase; letter-spacing: 0.15em; border-bottom: 1px solid var(--accent-gold); display: inline-block; padding-bottom: 4px; margin-bottom: 12px; font-size: 0.8rem; font-weight: 700; color: var(--accent-gold-dim); }
+        .btn-classic { background: transparent; border: 1px solid var(--ink-primary); color: var(--ink-primary); font-family: 'Playfair Display', serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.7rem; padding: 8px 12px; transition: all 0.2s; cursor: pointer; user-select: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
         .btn-classic:hover { background: var(--ink-primary); color: var(--bg-paper); transform: translateY(-1px); }
         .btn-classic:active { transform: translateY(1px); opacity: 0.8; }
 
         @keyframes inkReveal { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
         .animate-ink { animation: inkReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        
-        ::-webkit-scrollbar { width: 4px; } 
-        ::-webkit-scrollbar-track { background: transparent; } 
-        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
-
-        /* Status Dots */
+        ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
         .status-dot { height: 8px; width: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
         .status-online { background-color: #16a34a; box-shadow: 0 0 8px #16a34a; }
         .status-offline { background-color: #dc2626; }
@@ -130,54 +68,32 @@
 </head>
 <body>
 
-    <!-- Book Container -->
     <div class="book-container relative z-10">
-        
         <!-- LEFT PAGE: Game -->
         <div class="menu-page z-20">
-            <div class="paper-texture"></div>
-            <div class="menu-inner-border">
-                
-                <!-- Header -->
-                <div class="text-center mb-4 shrink-0 relative">
+            <div class="menu-inner-border px-6 py-4">
+                <div class="text-center mb-2 shrink-0 relative">
                     <div class="text-[10px] font-bold tracking-[0.4em] uppercase text-gray-400 mb-1">Est. 2025</div>
-                    <h1 class="text-4xl sm:text-5xl display-font font-bold text-slate-800 mb-1">
-                        Noughts <span class="text-yellow-600 italic">&</span> Crosses
-                    </h1>
+                    <h1 class="text-4xl sm:text-5xl display-font font-bold text-slate-800 mb-1">Noughts <span class="text-yellow-600 italic">&</span> Crosses</h1>
                     <p class="script-font text-2xl text-yellow-600 -mt-1">The Royale Selection</p>
-                    
-                    <div id="network-status" class="absolute top-0 right-0 cursor-pointer pt-1 pr-1" title="Connection Status">
-                        <span class="status-dot status-connecting" id="status-dot"></span>
-                    </div>
+                    <div id="network-status" class="absolute top-0 right-0 cursor-pointer pt-1 pr-1"><span class="status-dot status-connecting" id="status-dot"></span></div>
                 </div>
-
-                <!-- Controls -->
-                <div class="flex flex-wrap justify-center gap-2 mb-4 border-b border-slate-200 pb-4 shrink-0">
-                    <button id="sound-btn" class="btn-classic rounded-sm w-8" title="Sound"><i id="sound-icon" class="fa-solid fa-volume-high"></i></button>
-                    <button id="theme-btn" class="btn-classic rounded-sm" title="Ambiance"><i class="fa-solid fa-music mr-1"></i> <span id="theme-text">Grand Hall</span></button>
+                <div class="flex flex-wrap justify-center gap-2 mb-2 border-b border-slate-200 pb-2 shrink-0">
                     <button id="online-btn" class="btn-classic rounded-sm text-yellow-700 border-yellow-600"><i class="fa-solid fa-globe mr-1"></i> Online</button>
-                    <button id="mode-btn" class="btn-classic rounded-sm"><span id="mode-text">vs AI</span></button>
+                    <button id="mode-btn" class="btn-classic rounded-sm"><span id="mode-text">vs Grandmaster</span></button>
                     <button id="reset-btn" class="btn-classic rounded-sm text-red-900 border-red-900 hover:bg-red-900 hover:text-white">Reset</button>
                 </div>
-
-                <!-- Game Board Area -->
-                <div class="flex-1 flex flex-col items-center justify-start relative w-full min-h-[350px]">
+                <div class="flex-1 flex flex-col items-center justify-center relative w-full min-h-0 overflow-hidden">
                     <div class="mb-2 text-center shrink-0">
                         <span class="menu-heading mb-1">Entrée</span>
                         <div id="turn-indicator" class="text-2xl display-font italic text-slate-700">Player X's Selection</div>
-                        <div class="h-5 flex items-center justify-center mt-1">
-                            <div id="idle-indicator" class="text-[10px] text-yellow-600 uppercase tracking-widest opacity-0 transition-opacity duration-300 flex items-center gap-2">
-                                <i class="fa-regular fa-clock animate-spin-slow"></i> <span id="idle-text">Waiting...</span>
-                            </div>
-                        </div>
                     </div>
-                    <div class="w-full max-w-[300px] sm:max-w-[320px] aspect-square shrink-0 mt-2">
-                        <div class="grid grid-cols-3 h-full w-full" id="game-board"></div>
+                    <div class="relative w-full max-w-[300px] sm:max-w-[320px] aspect-square shrink-0 mt-2">
+                        <div class="grid grid-cols-3 h-full w-full relative z-10" id="game-board"></div>
+                        <div id="strike-layer" class="absolute inset-0 pointer-events-none z-20"></div>
                     </div>
                 </div>
-
-                <!-- Score -->
-                <div class="grid grid-cols-3 gap-2 text-center mt-6 pt-4 border-t border-double border-yellow-600/30 shrink-0">
+                <div class="grid grid-cols-3 gap-2 text-center mt-4 pt-2 border-t border-double border-yellow-600/30 shrink-0">
                     <div><div class="text-[10px] uppercase text-slate-400 mb-1">Player X</div><div id="score-x" class="text-2xl display-font text-slate-800">0</div></div>
                     <div><div class="text-[10px] uppercase text-slate-400 mb-1">Equality</div><div id="score-draw" class="text-2xl display-font text-yellow-600">0</div></div>
                     <div><div class="text-[10px] uppercase text-slate-400 mb-1" id="p2-label">Maître d'</div><div id="score-o" class="text-2xl display-font text-red-900">0</div></div>
@@ -187,36 +103,24 @@
 
         <!-- RIGHT PAGE: Logs -->
         <div class="menu-page bg-slate-50/30">
-            <div class="paper-texture"></div>
-            <div class="menu-inner-border">
-                
-                <!-- Hint Section -->
+            <div class="menu-inner-border px-6 py-4">
                 <div class="mb-4 relative shrink-0 min-h-[80px]">
                     <div class="absolute -left-2 top-0 bottom-0 w-[2px] bg-yellow-600/20"></div>
                     <div class="pl-4 h-full flex flex-col justify-center">
                         <span class="menu-heading mb-1">The Sommelier's Pairing</span>
-                        <div id="hint-loader" class="hidden"><span class="text-[10px] tracking-widest uppercase text-slate-400 animate-pulse">Decanting...</span></div>
-                        <div id="hint-content"><p class="text-lg display-font italic text-slate-600 leading-relaxed">"A bold move to the center..."</p></div>
+                        <div id="hint-content"><p class="text-lg display-font italic text-slate-600 leading-relaxed">"A bold move..."</p></div>
                     </div>
                 </div>
-                
-                <!-- Chat Log -->
                 <div class="flex-1 flex flex-col relative min-h-[200px]">
                      <div class="absolute -left-2 top-0 bottom-0 w-[2px] bg-slate-200"></div>
                      <div class="pl-4 flex flex-col h-full">
-                        <div class="flex items-center gap-2 mb-2 shrink-0">
-                            <span class="menu-heading mb-0">Guest Book</span>
-                            <div id="ai-thinking" class="hidden flex items-center gap-1 text-yellow-600"><i class="fa-solid fa-pen-nib animate-bounce text-[10px]"></i><span class="text-[10px] tracking-widest uppercase">Writing...</span></div>
-                        </div>
+                        <div class="flex items-center gap-2 mb-2 shrink-0"><span class="menu-heading mb-0">Guest Book</span></div>
                         <div id="chat-history" class="flex-1 overflow-y-auto pr-2 space-y-3 pb-4 text-sm scrollbar-thin">
                             <div><span class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1">Maître d'</span><p class="font-serif italic text-slate-700">"Welcome. Your table is ready."</p></div>
                         </div>
                      </div>
                 </div>
-                
-                <div class="mt-4 text-center pt-4 border-t border-slate-200 shrink-0">
-                    <p class="script-font text-2xl text-slate-300">Bon Appétit</p>
-                </div>
+                <div class="mt-2 text-center pt-4 border-t border-slate-200 shrink-0"><p class="script-font text-2xl text-slate-300">Bon Appétit</p></div>
             </div>
         </div>
     </div>
@@ -226,31 +130,23 @@
         <div class="bg-[#fdfbf7] p-2 max-w-md w-full shadow-2xl border border-slate-300">
             <div class="p-8 text-center">
                 <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-slate-400 mb-6">Reservation</h2>
-                
-                <div id="online-content-area">
-                    <button id="btn-host" class="w-full btn-classic py-4 bg-slate-900 text-white border-slate-900 hover:bg-slate-800 text-lg mb-4">Host a Table</button>
-                    <div class="flex items-center gap-2 my-4"><div class="h-[1px] bg-slate-300 flex-1"></div><span class="text-serif italic text-slate-400">or</span><div class="h-[1px] bg-slate-300 flex-1"></div></div>
-                    <div class="flex gap-2">
-                        <input id="join-code-input" type="text" placeholder="Code" class="flex-1 p-3 border border-slate-300 bg-transparent font-serif text-center uppercase tracking-widest focus:outline-none focus:border-yellow-600">
-                        <button id="btn-join" class="btn-classic py-3 hover:bg-slate-100">Join</button>
-                    </div>
+                <button id="btn-host" class="w-full btn-classic py-4 bg-slate-900 text-white border-slate-900 hover:bg-slate-800 text-lg mb-4">Host a Table</button>
+                <div class="flex items-center gap-2 my-4"><div class="h-[1px] bg-slate-300 flex-1"></div><span class="text-serif italic text-slate-400">or</span><div class="h-[1px] bg-slate-300 flex-1"></div></div>
+                <div class="flex gap-2">
+                    <input id="join-code-input" type="text" placeholder="Code" class="flex-1 p-3 border border-slate-300 bg-transparent font-serif text-center uppercase tracking-widest focus:outline-none focus:border-yellow-600">
+                    <button id="btn-join" class="btn-classic py-3 hover:bg-slate-100">Join</button>
                 </div>
-                
-                <div class="flex justify-center mt-6">
-                    <button id="btn-cancel-online" class="text-xs uppercase tracking-widest text-slate-400 hover:text-red-800">Close</button>
-                </div>
+                <button id="btn-cancel-online" class="mt-6 text-xs uppercase tracking-widest text-slate-400 hover:text-red-800">Close</button>
             </div>
         </div>
     </div>
 
-    <!-- Online Status -->
     <div id="online-info-overlay" class="absolute top-2 right-2 lg:top-4 lg:right-4 z-40 hidden bg-white/90 backdrop-blur p-3 shadow-lg border border-yellow-600/30 rounded-sm">
         <div class="text-[8px] uppercase tracking-widest text-slate-400 mb-1">Table Number</div>
         <div id="table-code-display" class="text-xl lg:text-3xl font-bold font-mono text-slate-900 tracking-wider cursor-pointer hover:text-yellow-600" title="Click to Copy">----</div>
         <div id="online-status-text" class="text-[10px] font-serif italic text-slate-500 mt-1">Waiting...</div>
     </div>
 
-    <!-- Victory Overlay -->
     <div id="game-over-overlay" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 transition-opacity duration-500">
         <div class="bg-[#fdfbf7] p-2 max-w-md w-full shadow-2xl transform scale-95 transition-transform duration-300 rotate-1">
             <div class="border border-slate-300 p-10 text-center relative">
@@ -258,24 +154,9 @@
                 <h2 class="text-[10px] font-bold tracking-[0.4em] uppercase text-slate-400 mb-6">The Check</h2>
                 <div id="result-title" class="text-5xl display-font font-bold text-slate-900 mb-4">Victory</div>
                 <p id="result-subtitle" class="font-serif italic text-lg text-slate-600 mb-8">Compliments to the Chef</p>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <button id="btn-review" class="flex-1 btn-classic py-3 bg-white text-slate-900 border-slate-300 hover:bg-slate-50">Read Critique</button>
-                    <button id="next-round-btn" class="flex-1 btn-classic py-3 bg-slate-900 text-white border-slate-900 hover:bg-slate-800">Next Course</button>
-                </div>
+                <button id="next-round-btn" class="w-full btn-classic py-4 bg-slate-900 text-white border-slate-900 hover:bg-slate-800 text-lg">Next Course</button>
                 <div class="absolute bottom-0 left-0 right-0 h-4 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDE1IDE1Ij48cGF0aCBkPSJNMCAxNXYtNy41bDcuNS03LjUgNy41IDcuNVYxNUgwIiBmaWxsPSIjZmRmYmY3Ii8+PC9zdmc+')] bg-repeat-x -mb-2"></div>
             </div>
-        </div>
-    </div>
-
-    <!-- Review Modal -->
-    <div id="review-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-[#fffefc] p-8 max-w-lg w-full shadow-2xl relative border-4 border-double border-slate-800">
-            <div class="text-center mb-6">
-                <h2 class="display-font text-3xl italic text-slate-900">The Food Critic</h2>
-                <div class="w-16 h-1 bg-yellow-600 mx-auto mt-2"></div>
-            </div>
-            <div id="review-content" class="font-serif text-lg leading-relaxed text-slate-800 italic mb-8 min-h-[100px]">"An utter disappointment..."</div>
-            <div class="text-center"><button onclick="document.getElementById('review-modal').classList.add('hidden')" class="btn-classic">Close Review</button></div>
         </div>
     </div>
 
@@ -284,7 +165,6 @@
         import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-        // *** CONFIGURATION ***
         const firebaseConfig = {
             apiKey: "AIzaSyAiApkCJDk69Dc417tWc5UylmGbELqaprg",
             authDomain: "tictactoe-multiplayer-8010e.firebaseapp.com",
@@ -293,7 +173,6 @@
             messagingSenderId: "742527762796",
             appId: "1:742527762796:web:e9b5981ed1bd408dac7349"
         };
-        const apiKey = "AIzaSyAiApkCJDk69Dc417tWc5UylmGbELqaprg";
 
         let db, auth, user, onlineAvailable = false, unsubscribeGame = null;
         const appId = "tictactoe-royale"; 
@@ -319,96 +198,45 @@
         }
         initFirebase();
 
-        // --- SOUND ENGINE ---
-        const SoundEngine = {
-            ctx: null, enabled: true, currentTheme: 0,
-            themes: [{name:"Grand Hall"},{name:"Jazz Lounge"},{name:"Crystal Garden"},{name:"Cyberpunk"},{name:"Zen Garden"}],
-            init() {
-                if(!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if(AC) this.ctx = new AC(); }
-                if(this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-            },
-            toggleTheme() { this.currentTheme = (this.currentTheme+1) % this.themes.length; return this.themes[this.currentTheme].name; },
-            playTone(freq, type, duration, vol=0.1, delay=0) {
-                if(!this.enabled || !this.ctx) return;
-                try {
-                    const osc = this.ctx.createOscillator(); const gain = this.ctx.createGain();
-                    osc.type = type; osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
-                    const s = this.ctx.currentTime + delay;
-                    gain.gain.setValueAtTime(0, s); gain.gain.linearRampToValueAtTime(vol, s + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, s + duration);
-                    osc.connect(gain); gain.connect(this.ctx.destination);
-                    osc.start(s); osc.stop(s + duration + 0.1);
-                } catch(e){}
-            },
-            playClockTick() {
-                if(!this.enabled || !this.ctx) return;
-                try {
-                    const t = this.ctx.currentTime;
-                    const osc = this.ctx.createOscillator(); osc.type = 'square'; osc.frequency.setValueAtTime(1500, t); osc.frequency.exponentialRampToValueAtTime(200, t+0.05);
-                    const gain = this.ctx.createGain();
-                    const filter = this.ctx.createBiquadFilter(); filter.type='bandpass'; filter.frequency.value=800;
-                    osc.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
-                    gain.gain.setValueAtTime(0.08, t); gain.gain.exponentialRampToValueAtTime(0.001, t+0.05);
-                    osc.start(t); osc.stop(t+0.05);
-                    setTimeout(()=>{
-                        const osc2 = this.ctx.createOscillator(); osc2.type='square'; osc2.frequency.setValueAtTime(1000, this.ctx.currentTime); osc2.frequency.exponentialRampToValueAtTime(150, this.ctx.currentTime+0.08);
-                        const gain2 = this.ctx.createGain();
-                        const filter2 = this.ctx.createBiquadFilter(); filter2.type='lowpass'; filter2.frequency.value=400;
-                        osc2.connect(filter2); filter2.connect(gain2); gain2.connect(this.ctx.destination);
-                        gain2.gain.setValueAtTime(0.06, this.ctx.currentTime); gain2.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime+0.08);
-                        osc2.start(); osc2.stop(this.ctx.currentTime+0.1);
-                    },600);
-                } catch(e){}
-            },
-            playHover() { this.init(); if(!this.enabled) return; this.playTone(440,'sawtooth',0.1,0.02); },
-            playMove() { this.init(); if(!this.enabled) return; this.playTone(659,'triangle',0.3,0.1); },
-            playWin() { this.init(); if(!this.enabled) return; [523,659,783,1046].forEach((f,i)=>this.playTone(f,'sawtooth',0.8,0.1,i*0.15)); },
-            playLose() { this.init(); if(!this.enabled) return; this.playTone(150,'sawtooth',1.0,0.1); setTimeout(()=>this.playTone(140,'sawtooth',1.0,0.1),200); },
-            playDraw() { this.init(); if(!this.enabled) return; this.playTone(300,'square',0.3,0.1); },
-            playStart() { this.init(); if(!this.enabled) return; this.playTone(523,'sine',0.6,0.05); },
-            playHint() { this.init(); if(!this.enabled) return; this.playTone(880,'sine',0.3,0.02); },
-            playThink() { this.init(); if(!this.enabled) return; this.playTone(2000,'sine',0.05,0.01); },
-            playSwitch() { this.init(); if(!this.enabled) return; this.playTone(400,'square',0.1,0.1); }
-        };
-
-        // --- APP LOGIC ---
         const ui = {
             grid: document.getElementById('game-board'),
+            strikeLayer: document.getElementById('strike-layer'),
             scoreX: document.getElementById('score-x'), scoreO: document.getElementById('score-o'), scoreDraw: document.getElementById('score-draw'),
             overlay: document.getElementById('game-over-overlay'), resultTitle: document.getElementById('result-title'), resultSubtitle: document.getElementById('result-subtitle'),
-            chatContainer: document.getElementById('chat-history'), aiThinking: document.getElementById('ai-thinking'),
-            hintContent: document.getElementById('hint-content'), hintLoader: document.getElementById('hint-loader'),
-            turnIndicator: document.getElementById('turn-indicator'), idleIndicator: document.getElementById('idle-indicator'), idleText: document.getElementById('idle-text'),
+            chatContainer: document.getElementById('chat-history'),
+            hintContent: document.getElementById('hint-content'),
+            turnIndicator: document.getElementById('turn-indicator'),
             modeText: document.getElementById('mode-text'), p2Label: document.getElementById('p2-label'),
-            soundBtn: document.getElementById('sound-btn'), modeBtn: document.getElementById('mode-btn'), resetBtn: document.getElementById('reset-btn'),
-            themeBtn: document.getElementById('theme-btn'), themeText: document.getElementById('theme-text'), soundIcon: document.getElementById('sound-icon'),
+            modeBtn: document.getElementById('mode-btn'), resetBtn: document.getElementById('reset-btn'),
             onlineBtn: document.getElementById('online-btn'), onlineModal: document.getElementById('online-modal'),
             joinCodeInput: document.getElementById('join-code-input'), btnHost: document.getElementById('btn-host'), btnJoin: document.getElementById('btn-join'),
             btnCancelOnline: document.getElementById('btn-cancel-online'), nextRoundBtn: document.getElementById('next-round-btn'),
-            onlineInfoOverlay: document.getElementById('online-info-overlay'), tableCodeDisplay: document.getElementById('table-code-display'), onlineStatusText: document.getElementById('online-status-text'),
-            onlineContent: document.getElementById('online-content-area'), btnReview: document.getElementById('btn-review'), reviewModal: document.getElementById('review-modal'), reviewContent: document.getElementById('review-content')
+            onlineInfoOverlay: document.getElementById('online-info-overlay'), tableCodeDisplay: document.getElementById('table-code-display'), onlineStatusText: document.getElementById('online-status-text')
         };
 
-        let state = { board: Array(9).fill(''), player: 'X', active: true, scores: {x:0,o:0,draw:0}, mode: 'AI', onlineRole: null, gameId: null, moveCount: 0 };
-        let idleTimer = null;
+        let state = { board: Array(9).fill(''), player: 'X', active: true, scores: {x:0,o:0,draw:0}, mode: 'AI', onlineRole: null, gameId: null, moveCount: 0, winningLine: [] };
 
-        ui.soundBtn.onclick = () => { SoundEngine.enabled = !SoundEngine.enabled; ui.soundIcon.className = SoundEngine.enabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark"; if(SoundEngine.enabled) { SoundEngine.init(); SoundEngine.playStart(); } };
-        ui.themeBtn.onclick = () => { SoundEngine.init(); ui.themeText.innerText = SoundEngine.toggleTheme(); };
         ui.modeBtn.onclick = () => {
             state.mode = state.mode === 'AI' ? 'PVP' : 'AI';
             if(state.gameId) exitOnlineMode();
             resetGameLogic();
-            if(state.mode==='AI') { ui.modeText.innerText="vs AI"; ui.p2Label.innerText="Maître d'"; }
+            if(state.mode==='AI') { ui.modeText.innerText="vs Grandmaster"; ui.p2Label.innerText="Maître d'"; }
             else { ui.modeText.innerText="vs Guest"; ui.p2Label.innerText="Guest O"; }
         };
         
-        // Restored Function
         window.nextRound = () => {
-            if(state.mode==='ONLINE') { ui.resetBtn.click(); ui.overlay.classList.add('hidden'); }
-            else { ui.overlay.classList.add('opacity-0'); setTimeout(()=>ui.overlay.classList.add('hidden'),300); resetGameLogic(); addLog("Maître d'","The next course is served."); }
+            if(state.mode==='ONLINE' && state.gameId && onlineAvailable) {
+                // KEEP ROOM ALIVE - just reset board
+                window.fs_updateDoc(window.fs_doc(db,'artifacts',appId,'public','data','games',state.gameId), {board:Array(9).fill(''), currentPlayer:'X', winner:null});
+                ui.overlay.classList.add('hidden');
+            } else { 
+                ui.overlay.classList.add('opacity-0'); setTimeout(()=>ui.overlay.classList.add('hidden'),300); 
+                resetGameLogic(); 
+                addLog("Maître d'","The next course is served."); 
+            }
         };
 
         ui.resetBtn.onclick = () => {
-            SoundEngine.playStart();
             if(state.mode==='ONLINE' && state.gameId && onlineAvailable) {
                 window.fs_updateDoc(window.fs_doc(db,'artifacts',appId,'public','data','games',state.gameId), {board:Array(9).fill(''), currentPlayer:'X', winner:null});
             } else {
@@ -417,157 +245,149 @@
         };
         
         ui.nextRoundBtn.onclick = nextRound;
-        
-        ui.btnReview.onclick = async () => {
-            ui.reviewModal.classList.remove('hidden');
-            ui.reviewContent.innerText = "The critic is tasting...";
-            try {
-                const res = await callGemini(`Write a short, snobbish restaurant review for a Tic Tac Toe game. Winner: ${ui.resultTitle.innerText}. Moves: ${state.moveCount}. Max 40 words.`);
-                ui.reviewContent.innerText = typeof res === 'string' ? res : res.chat || res.hint || "A game devoid of flavor.";
-            } catch(e) { ui.reviewContent.innerText = "The critic refused to comment."; }
-        };
-
         ui.onlineBtn.onclick = () => { if(!onlineAvailable) return alert("Online service unavailable."); ui.onlineModal.classList.remove('hidden'); ui.onlineModal.classList.add('flex'); };
         ui.btnCancelOnline.onclick = () => { ui.onlineModal.classList.add('hidden'); ui.onlineModal.classList.remove('flex'); };
 
-        ui.btnHost.onclick = async () => {
-            if(!user) return;
-            const code = Math.floor(1000+Math.random()*9000).toString();
-            state.gameId=code; state.onlineRole='X'; state.mode='ONLINE';
-            await setDoc(doc(db,'artifacts',appId,'public','data','games',code), {board:Array(9).fill(''), currentPlayer:'X', players:{X:user.uid}, status:'waiting', winner:null});
-            startOnlineListener(code);
-            ui.tableCodeDisplay.innerText=code; ui.onlineInfoOverlay.classList.remove('hidden');
-            ui.modeText.innerText="Online Host"; ui.p2Label.innerText="Guest (O)";
-            ui.btnCancelOnline.click(); addLog("Concierge",`Table ${code} ready.`);
-        };
-
-        ui.btnJoin.onclick = async () => {
-            if(!user) return;
-            const code = ui.joinCodeInput.value.trim();
-            if(code.length!==4) return alert("Invalid Code");
-            const ref = doc(db,'artifacts',appId,'public','data','games',code);
-            const snap = await getDoc(ref);
-            if(!snap.exists()) return alert("Table not found");
-            await updateDoc(ref, {'players.O':user.uid, status:'playing'});
-            state.gameId=code; state.onlineRole='O'; state.mode='ONLINE';
-            startOnlineListener(code);
-            ui.tableCodeDisplay.innerText=code; ui.onlineInfoOverlay.classList.remove('hidden');
-            ui.modeText.innerText="Online Guest"; ui.p2Label.innerText="You (O)";
-            ui.btnCancelOnline.click(); addLog("Concierge",`Joined Table ${code}.`);
-        };
+        ui.btnHost.onclick = async () => { if(!user) return; const code = Math.floor(1000+Math.random()*9000).toString(); state.gameId=code; state.onlineRole='X'; state.mode='ONLINE'; await window.fs_setDoc(window.fs_doc(db,'artifacts',appId,'public','data','games',code), {board:Array(9).fill(''), currentPlayer:'X', players:{X:user.uid}, status:'waiting', winner:null}); startOnlineListener(code); ui.tableCodeDisplay.innerText=code; ui.onlineInfoOverlay.classList.remove('hidden'); ui.modeText.innerText="Online Host"; ui.p2Label.innerText="Guest (O)"; ui.btnCancelOnline.click(); addLog("Concierge",`Table ${code} ready.`); };
+        ui.btnJoin.onclick = async () => { if(!user) return; const code = ui.joinCodeInput.value.trim(); if(code.length!==4) return alert("Invalid Code"); const ref = window.fs_doc(db,'artifacts',appId,'public','data','games',code); const snap = await window.fs_getDoc(ref); if(!snap.exists()) return alert("Table not found"); await window.fs_updateDoc(ref, {'players.O':user.uid, status:'playing'}); state.gameId=code; state.onlineRole='O'; state.mode='ONLINE'; startOnlineListener(code); ui.tableCodeDisplay.innerText=code; ui.onlineInfoOverlay.classList.remove('hidden'); ui.modeText.innerText="Online Guest"; ui.p2Label.innerText="You (O)"; ui.btnCancelOnline.click(); addLog("Concierge",`Joined Table ${code}.`); };
 
         function startOnlineListener(gid) {
             if(unsubscribeGame) unsubscribeGame();
             unsubscribeGame = onSnapshot(doc(db,'artifacts',appId,'public','data','games',gid), (d) => {
                 const data = d.data(); if(!data) return;
                 state.board = data.board; state.player = data.currentPlayer;
+                checkWin(state.board, state.player === 'X' ? 'O' : 'X'); 
                 renderBoard();
                 ui.onlineStatusText.innerText = data.status==='waiting'?"Waiting...":"Guest Seated";
                 let turnText = state.player===state.onlineRole ? "Your Selection" : "Waiting...";
                 ui.turnIndicator.innerText = turnText;
-                if(state.player===state.onlineRole) { SoundEngine.playStart(); startIdleTimer(); } else clearIdleTimer();
-                if(data.winner) { if(data.winner==='draw') endGame('draw'); else endGame(data.winner); }
-                else { ui.overlay.classList.add('hidden'); state.active=true; }
+                if(data.winner) { 
+                    if(data.winner==='draw') endGame('draw'); 
+                    else { checkWin(state.board, data.winner); endGame(data.winner); }
+                } else { 
+                    ui.overlay.classList.add('hidden'); state.active=true; state.winningLine=[]; renderBoard();
+                }
             });
         }
 
         function exitOnlineMode() { if(unsubscribeGame) unsubscribeGame(); state.gameId=null; state.onlineRole=null; ui.onlineInfoOverlay.classList.add('hidden'); }
         window.copyCode = () => { navigator.clipboard.writeText(state.gameId); addLog("System", "Code copied."); };
 
-        function startIdleTimer() {
-            clearIdleTimer();
-            if (!state.active) return;
-            if (state.mode === 'AI' && state.player === 'O') return;
-            ui.idleIndicator.classList.remove('opacity-100'); ui.idleIndicator.classList.add('opacity-0');
-            idleTimer = setTimeout(() => {
-                SoundEngine.playClockTick(); 
-                ui.idleText.innerText = "Ticking...";
-                ui.idleIndicator.classList.remove('opacity-0'); ui.idleIndicator.classList.add('opacity-100');
-                startIdleTimer(); 
-            }, 5000);
-        }
-        function clearIdleTimer() { if(idleTimer) clearTimeout(idleTimer); ui.idleIndicator.classList.remove('opacity-100'); ui.idleIndicator.classList.add('opacity-0'); }
-
         function handleMove(i) {
-            SoundEngine.init(); clearIdleTimer();
             if(state.board[i]!=='' || !state.active) return;
             if(state.mode==='ONLINE') {
                 if(state.player!==state.onlineRole) return;
                 const nb = [...state.board]; nb[i] = state.onlineRole;
                 const np = state.player==='X'?'O':'X';
-                let w = null; if(checkWin(nb,state.player)) w=state.player; else if(!nb.includes('')) w='draw';
-                updateDoc(doc(db,'artifacts',appId,'public','data','games',state.gameId), {board:nb, currentPlayer:np, winner:w});
-                SoundEngine.playMove();
+                let w = null; 
+                if(checkWin(nb,state.player)) w=state.player; else if(!nb.includes('')) w='draw';
+                window.fs_updateDoc(window.fs_doc(db,'artifacts',appId,'public','data','games',state.gameId), {board:nb, currentPlayer:np, winner:w});
             } else {
                 if(state.mode==='AI' && state.player==='O') return;
-                makeMove(i, state.player); SoundEngine.playMove();
+                makeMove(i, state.player);
                 if(checkGameState(state.player)) return;
                 state.player=state.player==='X'?'O':'X'; updateTurnUI();
-                if(state.mode==='AI') setTimeout(triggerAiTurn,600); else startIdleTimer();
+                if(state.mode==='AI') setTimeout(makeBestMove,500);
             }
         }
 
         function makeMove(i,p) { state.board[i]=p; state.moveCount++; renderBoard(); }
+
         function renderBoard() {
-            ui.grid.innerHTML='';
+            ui.grid.innerHTML=''; ui.strikeLayer.innerHTML=''; 
             state.board.forEach((c,i)=>{
                 const d=document.createElement('div');
                 d.className='grid-cell flex items-center justify-center text-6xl display-font';
                 d.onclick=()=>handleMove(i);
-                d.onmouseenter=()=>{ if(state.board[i]==='' && state.active && !(state.mode==='AI' && state.player==='O')) SoundEngine.playHover(); };
                 if(c==='X') d.innerHTML=`<span class="text-slate-800 animate-ink">X</span>`;
                 else if(c==='O') d.innerHTML=`<span class="text-red-900 animate-ink">O</span>`;
                 else d.classList.add('cursor-pointer');
+                if(state.winningLine.includes(i)) d.classList.add('winning-cell');
                 ui.grid.appendChild(d);
             });
+
+            if(state.winningLine.length === 3) {
+                const [a,b,c] = state.winningLine;
+                const line = document.createElement('div');
+                line.className = 'strike-line';
+                line.style.height = '6px'; line.style.width = '125%'; // Simplified width for reliability
+                if (a === 0 && c === 2) { line.style.top='16%'; line.style.left='0'; line.style.width='100%'; }
+                else if (a === 3 && c === 5) { line.style.top='50%'; line.style.left='0'; line.style.width='100%'; }
+                else if (a === 6 && c === 8) { line.style.top='84%'; line.style.left='0'; line.style.width='100%'; }
+                else if (a === 0 && c === 6) { line.style.left='16%'; line.style.top='0'; line.style.height='100%'; line.style.width='6px'; }
+                else if (a === 1 && c === 7) { line.style.left='50%'; line.style.top='0'; line.style.height='100%'; line.style.width='6px'; }
+                else if (a === 2 && c === 8) { line.style.left='84%'; line.style.top='0'; line.style.height='100%'; line.style.width='6px'; }
+                else if (a === 0 && c === 8) { line.style.top='50%'; line.style.left='50%'; line.style.transform='translate(-50%, -50%) rotate(45deg)'; }
+                else if (a === 2 && c === 6) { line.style.top='50%'; line.style.left='50%'; line.style.transform='translate(-50%, -50%) rotate(-45deg)'; }
+                ui.strikeLayer.appendChild(line);
+            }
         }
+
         function updateTurnUI() { if(state.mode!=='ONLINE') ui.turnIndicator.innerText=`${state.player==='X'?"Player X":(state.mode==='AI'?"Maître d'":"Player O")}'s Selection`; }
-        function resetGameLogic() { state.board.fill(''); state.active=true; state.player='X'; state.moveCount=0; renderBoard(); updateTurnUI(); if(state.mode==='AI') generateHint(); if(state.mode!=='ONLINE') startIdleTimer(); }
-        
-        function checkGameState(p) { if(checkWin(state.board,p)) { endGame(p); return true; } if(!state.board.includes('')) { endGame('draw'); return true; } return false; }
-        function checkWin(b,p) { return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(c=>c.every(i=>b[i]===p)); }
-        
+        function resetGameLogic() { state.board.fill(''); state.active=true; state.player='X'; state.moveCount=0; state.winningLine=[]; renderBoard(); updateTurnUI(); }
+        function checkGameState(p) { if(checkWin(state.board,p)) { drawStrike(state.board, p); endGame(p); return true; } if(!state.board.includes('')) { endGame('draw'); return true; } return false; }
+        function drawStrike(b,p) { checkWin(b,p); renderBoard(); }
+
+        function checkWin(b,p) { 
+            const w = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            for(let i=0; i<w.length; i++) {
+                if(b[w[i][0]]===p && b[w[i][1]]===p && b[w[i][2]]===p) {
+                    state.winningLine = w[i];
+                    return true;
+                }
+            }
+            return false;
+        }
+
         function endGame(w) {
-            state.active=false; clearIdleTimer();
-            if(w==='X') { state.scores.x++; ui.resultTitle.innerText="Exquisite!"; SoundEngine.playWin(); }
-            else if(w==='O') { state.scores.o++; ui.resultTitle.innerText="The House Wins"; SoundEngine.playLose(); }
-            else { state.scores.draw++; ui.resultTitle.innerText="Balanced"; SoundEngine.playDraw(); }
-            updateScores(); ui.overlay.classList.remove('hidden'); setTimeout(()=>ui.overlay.classList.remove('opacity-0'),100);
+            state.active=false; 
+            renderBoard();
+            if(w==='X') { state.scores.x++; ui.resultTitle.innerText="Exquisite!"; }
+            else if(w==='O') { state.scores.o++; ui.resultTitle.innerText="The House Wins"; }
+            else { state.scores.draw++; ui.resultTitle.innerText="Balanced"; }
+            updateScores(); ui.overlay.classList.remove('hidden'); setTimeout(()=>ui.overlay.classList.remove('opacity-0'),800);
         }
         function updateScores() { ui.scoreX.innerText=state.scores.x; ui.scoreO.innerText=state.scores.o; ui.scoreDraw.innerText=state.scores.draw; }
-        function addLog(s,t) {
-            const d=document.createElement('div'); d.className='animate-ink'; d.innerHTML=`<span class="text-[10px] uppercase text-slate-400 block mb-1">${s}</span><p class="font-serif italic text-slate-700">"${t}"</p>`;
-            ui.chatContainer.appendChild(d); ui.chatContainer.scrollTop=ui.chatContainer.scrollHeight;
-        }
+        function addLog(s,t) { const d=document.createElement('div'); d.className='animate-ink'; d.innerHTML=`<span class="text-[10px] uppercase text-slate-400 block mb-1">${s}</span><p class="font-serif italic text-slate-700">"${t}"</p>`; ui.chatContainer.appendChild(d); ui.chatContainer.scrollTop=ui.chatContainer.scrollHeight; }
 
-        async function callGemini(p) {
-            try {
-                const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:"application/json"}})});
-                const text = JSON.parse((await r.json()).candidates[0].content.parts[0].text);
-                // Safe JSON Extraction (Manual or Regex)
-                if(typeof text === 'string') {
-                   const clean = text.replace(/```json/g, '').replace(/```/g, '').trim();
-                   return JSON.parse(clean);
+        // --- GRANDMASTER AI (Minimax) ---
+        function makeBestMove() {
+            let bestScore = -Infinity; let move;
+            for (let i = 0; i < 9; i++) {
+                if (state.board[i] === '') {
+                    state.board[i] = 'O';
+                    let score = minimax(state.board, 0, false);
+                    state.board[i] = '';
+                    if (score > bestScore) { bestScore = score; move = i; }
                 }
-                return text;
-            } catch(e){ return {move:state.board.indexOf(''),chat:"Hmm...", hint: "Observe."}; }
+            }
+            makeMove(move, 'O');
+            if(!checkGameState('O')) { state.player='X'; updateTurnUI(); }
         }
-        async function triggerAiTurn() {
-            ui.aiThinking.classList.remove('hidden'); SoundEngine.playThink();
-            const r=await callGemini(`Play Tic-Tac-Toe as 'O'. Board: ${JSON.stringify(state.board)}. Return JSON: { "move": number, "chat": "elegant comment max 6 words" }`);
-            ui.aiThinking.classList.add('hidden');
-            if(state.board[r.move]==='') { addLog("Maître d'",r.chat); makeMove(r.move,'O'); SoundEngine.playMove(); if(!checkGameState('O')){ state.player='X'; updateTurnUI(); generateHint(); startIdleTimer(); } }
+        function minimax(board, depth, isMaximizing) {
+            if (checkWinStatic(board, 'O')) return 10 - depth;
+            if (checkWinStatic(board, 'X')) return depth - 10;
+            if (!board.includes('')) return 0;
+            if (isMaximizing) {
+                let bestScore = -Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') { board[i] = 'O'; let score = minimax(board, depth + 1, false); board[i] = ''; bestScore = Math.max(score, bestScore); }
+                }
+                return bestScore;
+            } else {
+                let bestScore = Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') { board[i] = 'X'; let score = minimax(board, depth + 1, true); board[i] = ''; bestScore = Math.min(score, bestScore); }
+                }
+                return bestScore;
+            }
         }
-        async function generateHint() {
-            if(state.mode==='ONLINE' || (state.mode==='AI' && state.player==='O')) return;
-            ui.hintLoader.classList.remove('hidden');
-            const r=await callGemini(`Hint for ${state.player}. Board: ${JSON.stringify(state.board)}. Max 10 words. JSON: { "hint": "string" }`);
-            ui.hintLoader.classList.add('hidden'); 
-            ui.hintContent.innerHTML=`<p class="text-xl display-font italic text-slate-600 leading-relaxed animate-ink">"${r.hint}"</p>`; 
-            SoundEngine.playHint();
-        }
+        function checkWinStatic(b, p) { const w = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; return w.some(c => c.every(i => b[i]===p)); }
 
-        renderBoard(); if(state.mode==='AI') generateHint(); startIdleTimer();
+        // Hack to expose firebase methods to inline onclick
+        window.fs_setDoc = setDoc; window.fs_doc = doc; window.fs_onSnapshot = onSnapshot; window.fs_updateDoc = updateDoc; window.fs_getDoc = getDoc;
+
+        renderBoard(); 
     </script>
 </body>
 </html>
